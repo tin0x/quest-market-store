@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
-import Logo from '@shared/ui/logo/Logo.tsx';
-import { SearchByName } from '@features/search-by-name';
-import { UserMenuWidget } from '@widgets/user-menu-widget';
-import { NavigationWidget } from '@widgets/navigation-widget';
-import { HeaderWidget } from '@widgets/header-widget';
-import useScrollToTop from '@shared/hooks/ui/useScrollToTop.ts';
-import Burger from '@shared/ui/burger/Burger.tsx';
-import SideDrawer from '@shared/ui/side-drawer/SideDrawer.tsx';
-import { Outlet } from 'react-router-dom';
-import ApplicationDescription from '@shared/ui/application-description/ApplicationDescription.tsx';
-import { FooterWidget } from '@widgets/footer-widget';
-import HelpList from '@shared/ui/help/HelpList.tsx';
-import { Logout } from '@features/logout';
 import useAuth from '@app/providers/auth-provider/useAuth.ts';
-import ArrowIcon from '@shared/assets/icons/arrow-left.svg?react';
+import { Logout } from '@features/logout';
 import { RedirectToForm } from '@features/redirect-to-form';
+import { SearchByName } from '@features/search-by-name';
+import ArrowIcon from '@shared/assets/icons/arrow-left.svg?react';
+import useScrollToTop from '@shared/hooks/ui/useScrollToTop.ts';
+import ApplicationDescription from '@shared/ui/application-description/ApplicationDescription.tsx';
+import Burger from '@shared/ui/burger/Burger.tsx';
+import HelpList from '@shared/ui/help/HelpList.tsx';
+import Logo from '@shared/ui/logo/Logo.tsx';
+import SideDrawer from '@shared/ui/side-drawer/SideDrawer.tsx';
+import { FooterWidget } from '@widgets/footer-widget';
+import { HeaderWidget } from '@widgets/header-widget';
+import { NavigationWidget } from '@widgets/navigation-widget';
+import { UserMenuWidget } from '@widgets/user-menu-widget';
+import React, { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 
 const Layout: React.FC = () => {
   const { isAuth } = useAuth();
