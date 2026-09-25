@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api|@vite|@react-refresh|src/).*)/",
-      "destination": "/"
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
     }
   ]
 }
