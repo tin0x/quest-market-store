@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { configDotenv } from 'dotenv';
 import * as path from 'node:path';
-import getIGBDToken from './lib/getIGDBToken.js';
+import getIGDBToken from './lib/getIGDBToken.js';
 
 configDotenv({ path: path.resolve(process.cwd(), '.env.local') });
 
@@ -10,7 +10,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
   const gameId = req.query.id ?? '';
 
   try {
-    const token = await getIGBDToken();
+    const token = await getIGDBToken();
 
     const response = await fetch('https://api.igdb.com/v4/games', {
       method: 'POST',

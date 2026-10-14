@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import getIGBDToken from './lib/getIGDBToken.js';
+import getIGDBToken from './lib/getIGDBToken.js';
 import { configDotenv } from 'dotenv';
 import * as path from 'node:path';
 import { orderingType } from './constants.js';
@@ -16,7 +16,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
   const currentOrdering = orderingType[ordering as keyof typeof orderingType];
 
   try {
-    const currentToken = await getIGBDToken();
+    const currentToken = await getIGDBToken();
 
     if (!clientId) {
       throw new Error('Client ID is missing');

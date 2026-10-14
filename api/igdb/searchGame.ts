@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { configDotenv } from 'dotenv';
 import * as path from 'node:path';
-import getIGBDToken from './lib/getIGDBToken.js';
+import getIGDBToken from './lib/getIGDBToken.js';
 
 configDotenv({ path: path.resolve(process.cwd(), '.env.local') });
 
@@ -11,7 +11,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
   const searchParam = url.searchParams.get('search');
 
   try {
-    const token = await getIGBDToken();
+    const token = await getIGDBToken();
 
     if (!clientId) {
       throw new Error('Client ID is missing');

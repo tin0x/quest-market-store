@@ -14,7 +14,7 @@ type TwitchTokenResponse = {
   token_type?: string;
 };
 
-const getIGBDToken = async () => {
+const getIGDBToken = async () => {
   const now = Date.now();
 
   if (cachedToken && now < tokenExpiredAt) {
@@ -48,4 +48,4 @@ const getIGBDToken = async () => {
   return cachedToken;
 };
 
-export default getIGBDToken;
+export default getIGDBToken;
