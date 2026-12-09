@@ -1,5 +1,5 @@
 import { useGetOrderListQuery } from '@entities/order/api/orderApi.ts';
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
+import { useAuth } from '@entities/user';
 import { skipToken } from '@reduxjs/toolkit/query';
 
 const useFetchOrderDetailsList = () => {

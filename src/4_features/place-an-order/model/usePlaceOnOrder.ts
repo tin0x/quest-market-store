@@ -1,12 +1,12 @@
-import type { PlaceAnOrderForm } from '@features/place-an-order/schemas/PlaceAnOrderSchema.ts';
-import { useCreateOrderMutation } from '@features/place-an-order/api/orderApi.ts';
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
 import { calculateTotalCost, useGetItemsFromCartQuery } from '@entities/cart';
+import type { ApiError } from '@entities/order';
+import { userErrorMessages } from '@entities/user';
+import { useAuth } from '@entities/user';
+import { useCreateOrderMutation } from '@features/place-an-order/api/orderApi.ts';
+import type { PlaceAnOrderForm } from '@features/place-an-order/schemas/PlaceAnOrderSchema.ts';
 import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
 import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
 import { useNavigate } from 'react-router-dom';
-import type { ApiError } from '@entities/order';
-import { userErrorMessages } from '@entities/user';
 
 const usePlaceOnOrder = () => {
   const [createOrder, { isLoading }] = useCreateOrderMutation();

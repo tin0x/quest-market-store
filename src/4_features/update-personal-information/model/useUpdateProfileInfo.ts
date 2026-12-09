@@ -1,15 +1,15 @@
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
-import { useNavigate } from 'react-router-dom';
-import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
-import type { ApiError } from '@shared/api/error/types.ts';
-import type { FieldNamesMarkedBoolean, UseFormSetError } from 'react-hook-form';
-import type { SaveProfileInfoForm } from '@features/update-personal-information/schemas/SaveProfileInfoSchema.ts';
-import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
+import { userErrorMessages, userSuccessMessages } from '@entities/user';
+import { useAuth } from '@entities/user';
 import {
   useUpdateEmailMutation,
   useUpdateProfileInfoMutation,
 } from '@features/update-personal-information/api/userApi.ts';
-import { userErrorMessages, userSuccessMessages } from '@entities/user';
+import type { SaveProfileInfoForm } from '@features/update-personal-information/schemas/SaveProfileInfoSchema.ts';
+import type { ApiError } from '@shared/api/error/types.ts';
+import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
+import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
+import type { FieldNamesMarkedBoolean, UseFormSetError } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 
 const useUpdateProfileInfo = (
   setError: UseFormSetError<SaveProfileInfoForm>,

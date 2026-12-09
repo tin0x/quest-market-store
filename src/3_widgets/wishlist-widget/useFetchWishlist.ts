@@ -1,5 +1,5 @@
+import { useAuth } from '@entities/user';
 import { useGetWishlistQuery } from '@entities/wishlist';
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
 import { skipToken } from '@reduxjs/toolkit/query';
 
 const useFetchWishlist = () => {

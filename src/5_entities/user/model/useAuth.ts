@@ -1,5 +1,5 @@
+import { AuthContext } from '@entities/user';
 import { useContext } from 'react';
-import AuthContext from '@app/providers/auth-provider/AuthContext.ts';
 
 const useAuth = () => {
   const context = useContext(AuthContext);

@@ -1,16 +1,16 @@
-import React, { useCallback } from 'react';
-import { useFetchUserInfo } from '@widgets/user-menu-widget/model/useFetchUserInfo.ts';
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
+import { useFetchGameCart, UserCart } from '@entities/cart';
+import type { Game } from '@entities/game';
+import { UserProfile } from '@entities/user';
+import { useAuth } from '@entities/user';
+import { Logout } from '@features/logout';
+import { RedirectToForm } from '@features/redirect-to-form';
+import { ToggleCartItemForItem } from '@features/toggle-cart-item';
+import { cn } from '@shared/lib/utils/cn.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import UserMenuSkeleton from '@shared/ui/skeletons/user-menu-skeleton/UserMenuSkeleton.tsx';
-import { UserProfile } from '@entities/user';
-import { ToggleCartItemForItem } from '@features/toggle-cart-item';
-import { RedirectToForm } from '@features/redirect-to-form';
-import { Logout } from '@features/logout';
-import type { Game } from '@entities/game';
-import { useFetchGameCart, UserCart } from '@entities/cart';
-import { cn } from '@shared/lib/utils/cn.ts';
+import { useFetchUserInfo } from '@widgets/user-menu-widget/model/useFetchUserInfo.ts';
 import type { UserMenuWidgetProps } from '@widgets/user-menu-widget/types.ts';
+import React, { useCallback } from 'react';
 
 const UserMenuWidget: React.FC<UserMenuWidgetProps> = ({ className }) => {
   const { session } = useAuth();

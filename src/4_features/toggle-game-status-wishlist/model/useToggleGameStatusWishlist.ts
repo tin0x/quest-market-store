@@ -1,16 +1,16 @@
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
-import { useNavigate } from 'react-router-dom';
-import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
-import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
+import type { Game } from '@entities/game';
+import { userErrorMessages } from '@entities/user';
+import { useAuth } from '@entities/user';
 import { useGetWishlistQuery } from '@entities/wishlist/api/wishlistApi.ts';
-import { skipToken } from '@reduxjs/toolkit/query';
 import type { ApiError } from '@entities/wishlist/types.ts';
 import {
   useAddGameToWishlistMutation,
   useRemoveGameWithWishlistMutation,
 } from '@features/toggle-game-status-wishlist/api/wishlistApi.ts';
-import type { Game } from '@entities/game';
-import { userErrorMessages } from '@entities/user';
+import { skipToken } from '@reduxjs/toolkit/query';
+import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
+import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
+import { useNavigate } from 'react-router-dom';
 
 const useToggleGameStatusWishlist = (game: Game) => {
   const { session } = useAuth();

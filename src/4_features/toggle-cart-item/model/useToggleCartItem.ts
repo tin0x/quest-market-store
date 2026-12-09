@@ -1,14 +1,14 @@
-import type { ApiError } from '@shared/api/error/types.ts';
-import { useNavigate } from 'react-router-dom';
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
-import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
-import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
-import { useAddToCartMutation, useRemoveFromCartMutation } from '@features/toggle-cart-item/api/cartApi.ts';
-import { useAppSelector } from '@shared/hooks/redux/useAppSelector.ts';
-import { getCartItems } from '@features/toggle-cart-item/model/selectors.ts';
-import { useEffect, useState } from 'react';
 import type { Game } from '@entities/game';
 import { userErrorMessages } from '@entities/user';
+import { useAuth } from '@entities/user';
+import { useAddToCartMutation, useRemoveFromCartMutation } from '@features/toggle-cart-item/api/cartApi.ts';
+import { getCartItems } from '@features/toggle-cart-item/model/selectors.ts';
+import type { ApiError } from '@shared/api/error/types.ts';
+import { useAppDispatch } from '@shared/hooks/redux/useAppDispatch.ts';
+import { useAppSelector } from '@shared/hooks/redux/useAppSelector.ts';
+import { showToast } from '@shared/lib/slices/toast/toastSlice.ts';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const useToggleCartItem = (game: Game) => {
   const { session } = useAuth();

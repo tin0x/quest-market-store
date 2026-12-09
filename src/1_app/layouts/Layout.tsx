@@ -1,4 +1,4 @@
-import useAuth from '@app/providers/auth-provider/useAuth.ts';
+import { useAuth } from '@entities/user';
 import { Logout } from '@features/logout';
 import { RedirectToForm } from '@features/redirect-to-form';
 import { SearchByName } from '@features/search-by-name';
